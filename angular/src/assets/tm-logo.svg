@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Tiago Manuel — Primary logo (Angular-style shield, custom gradient, TM knockout)</title>
+  <desc id="desc">Angular-like shield gradient with stylized TM monogram using user-provided purple/blue gradient; TM is a knockout so the page background shows through.</desc>
+  <defs>
+    <!-- user-provided gradient colors -->
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#AE48FF"/>
+      <stop offset="0.5" stop-color="#6344F5"/>
+      <stop offset="1" stop-color="#18CCFC"/>
+    </linearGradient>
+
+    <!-- glossy sheen -->
+    <linearGradient id="sheen" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="0.25" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.00"/>
+    </linearGradient>
+
+    <!-- softened shadow changed to a purple tint (no black) -->
+    <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#4b1a9d" flood-opacity="0.18"/>
+    </filter>
+
+    <!-- subtle purple glow around shield -->
+    <filter id="purpleGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="0.7 0 0.9 0 0
+                0   0 0   0 0
+                0.9 0 1.0 0 0
+                0   0 0   0.6 0" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- clip to shield interior -->
+    <clipPath id="shieldClip">
+      <path d="M256 48 L96 120 L96 320 L256 464 L416 320 L416 120 Z"/>
+    </clipPath>
+
+    <!-- mask that knocks out the TM from the shield; white = show, black = hide -->
+    <mask id="tmCutout" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse">
+      <!-- full canvas visible by default -->
+      <rect x="0" y="0" width="512" height="512" fill="white"/>
+      <!-- the TM text in black will become transparent (cut out) -->
+      <text x="256" y="280"
+            font-family="'Space Grotesk', sans-serif"
+            font-weight="800"
+            font-size="170"
+            text-anchor="middle"
+            dominant-baseline="middle"
+            fill="black">TM</text>
+    </mask>
+  </defs>
+
+  <!-- outer angular shield base with the user gradient; apply mask so TM is cut out -->
+  <path d="M256 48 L96 120 L96 320 L256 464 L416 320 L416 120 Z"
+        fill="url(#g1)" filter="url(#softShadow)" mask="url(#tmCutout)"/>
+
+  <!-- glossy sheen (kept, not black) and masked so TM is cut out from sheen as well -->
+  <path d="M256 88 L128 144 L128 296 L256 400 L384 296 L384 144 Z"
+        fill="url(#sheen)" opacity="0.28" clip-path="url(#shieldClip)" mask="url(#tmCutout)"/>
+
+  <!-- outer purple glow to emphasize hue (not masked so glow surrounds full shield) -->
+  <g transform="translate(0,0)" opacity="0.9">
+    <path d="M256 48 L96 120 L96 320 L256 464 L416 320 L416 120 Z" fill="none" filter="url(#purpleGlow)"/>
+  </g>
+</svg>
